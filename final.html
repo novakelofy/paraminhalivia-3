@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Para Sempre 💍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{overflow:hidden;color:white;}
+
+/* GIF FUNDO */
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://i.pinimg.com/1200x/6d/04/b7/6d04b7410de1316fd4bdd6c879675460.jpg") center/cover no-repeat;
+z-index:-3;
+animation:zoom 25s infinite alternate ease-in-out;
+}
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+.overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+z-index:-2;
+}
+
+/* CONTAINER */
+.container{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.nome{
+font-family:'Great Vibes';
+font-size:100px;
+background:linear-gradient(45deg,#fff,#ff99cc,#ff4d88);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 50px #ff00ff;
+animation:glow 3s infinite alternate;
+}
+
+.texto{
+margin-top:20px;
+max-width:700px;
+font-size:22px;
+animation:fadeText 3s forwards;
+}
+
+@keyframes fadeText{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* PETALAS */
+.petala{
+position:fixed;
+font-size:20px;
+animation:fall linear infinite;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(720deg);}
+}
+
+/* EXPLOSÃO */
+.explosion{
+position:fixed;
+font-size:25px;
+animation:explode 2s ease forwards;
+}
+@keyframes explode{
+0%{transform:scale(0);}
+100%{transform:scale(3);opacity:0;}
+}
+
+@media(max-width:768px){
+.nome{font-size:60px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+<div class="nome">Ela Disse SIM 💍❤️</div>
+<div class="texto">
+Livia, esse é o começo da nossa eternidade.
+Eu vou te amar hoje, amanhã e em todas as vidas.
+Você é minha alma gêmea.
+Meu para sempre começa com você.
+</div>
+</div>
+
+<script>
+
+/* PÉTALAS */
+setInterval(()=>{
+let p=document.createElement("div");
+p.classList.add("petala");
+p.innerHTML="🌸";
+p.style.left=Math.random()*100+"vw";
+p.style.top="-10px";
+p.style.animationDuration=(Math.random()*5+5)+"s";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),8000);
+},500);
+
+/* EXPLOSÃO INICIAL */
+for(let i=0;i<30;i++){
+let e=document.createElement("div");
+e.classList.add("explosion");
+e.innerHTML="💖";
+e.style.left=Math.random()*100+"vw";
+e.style.top=Math.random()*100+"vh";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),2000);
+}
+
+</script>
+
+</body>
+</html>

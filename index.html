@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Livia ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{overflow:hidden;color:white;}
+
+/* GIF FUNDO */
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://i.pinimg.com/originals/e7/5f/d8/e75fd8e13aa5de56ab8fd406bf6c5639.gif") center/cover no-repeat;
+z-index:-3;
+transform:scale(1.1);
+animation:zoom 20s infinite alternate ease-in-out;
+}
+@keyframes zoom{
+from{transform:scale(1.1);}
+to{transform:scale(1.2);}
+}
+
+/* OVERLAY */
+.overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+z-index:-2;
+backdrop-filter:blur(4px);
+}
+
+/* CONTAINER */
+.container{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* NOME */
+.nome{
+font-family:'Great Vibes';
+font-size:100px;
+background:linear-gradient(45deg,#fff,#ff99cc,#ff4d88);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 40px rgba(255,0,150,0.8);
+animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 20px hotpink;}
+to{text-shadow:0 0 70px #ff00ff;}
+}
+
+/* FRASE PEDIDO */
+.pedido{
+margin-top:30px;
+font-size:45px;
+font-weight:800;
+letter-spacing:2px;
+background:linear-gradient(90deg,#fff,#ff4d88,#fff);
+background-size:200% auto;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:shine 4s linear infinite, pulse 2s infinite;
+}
+
+@keyframes shine{
+to{background-position:200% center;}
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.05);}
+}
+
+/* TEXTO */
+.texto{
+margin-top:20px;
+max-width:600px;
+font-size:22px;
+opacity:0;
+animation:fadeText 3s 1.5s forwards;
+}
+
+@keyframes fadeText{
+to{opacity:1;}
+}
+
+/* BOTAO */
+.botao{
+margin-top:40px;
+padding:15px 45px;
+border-radius:50px;
+background:linear-gradient(45deg,#ff4d88,#ff0080);
+border:none;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 0 20px hotpink;
+}
+.botao:hover{
+transform:scale(1.15);
+box-shadow:0 0 50px #ff00ff;
+}
+
+/* TRANSIÇÃO */
+.fade-out{
+animation:fadeOut 1s forwards;
+}
+@keyframes fadeOut{
+to{opacity:0;}
+}
+
+/* CORAÇÕES */
+.heart{
+position:fixed;
+font-size:20px;
+animation:float 6s linear infinite;
+filter:drop-shadow(0 0 10px hotpink);
+}
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+@media(max-width:768px){
+.nome{font-size:60px;}
+.pedido{font-size:28px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container" id="main">
+<div class="nome">Livia ❤️</div>
+
+<div class="pedido">
+Quer casar comigo? 💍
+</div>
+
+<div class="texto">
+Desde que você entrou na minha vida,
+tudo ganhou sentido.
+Você é meu amor, meu destino,
+minha melhor escolha.
+</div>
+
+<button class="botao" onclick="irParaFinal()">SIM, EU ACEITO 💍</button>
+</div>
+
+<script>
+
+/* CORAÇÕES */
+setInterval(()=>{
+let h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.bottom="-10px";
+h.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},400);
+
+/* TRANSIÇÃO */
+function irParaFinal(){
+document.getElementById("main").classList.add("fade-out");
+setTimeout(()=>{
+window.location.href="final.html";
+},1000);
+}
+
+</script>
+
+</body>
+</html>
